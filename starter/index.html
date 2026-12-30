@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172d">
+  <meta name="description" content="Discover and explore internship opportunities at Tarang Learning Collective.">
+  <title>Internships — Tarang Learning Collective</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="filter.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to internships</a>
+
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Tarang home">
+        <span class="brand-mark">T</span>
+        <span>tarang<span class="brand-light">.</span></span>
+      </a>
+      <div class="nav-right">
+        <a href="#results">Explore internships</a>
+        <a class="nav-cta" href="#results">Find opportunities <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+          <h1>Find work that<br>moves you <span>forward.</span></h1>
+          <p>Explore meaningful internship opportunities, discover your strengths and take the next step in your career journey.</p>
+          <a class="hero-link" href="#results">Explore opportunities <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-card">
+            <div class="visual-card-top">
+              <span class="visual-icon">✦</span>
+              <span class="visual-label">YOUR FUTURE</span>
+            </div>
+            <div class="visual-big">Make it<br><span>happen.</span></div>
+            <div class="visual-bottom">
+              <span>Learn. Build. Grow.</span>
+              <span class="visual-arrow">↗</span>
+            </div>
+          </div>
+          <div class="floating-tag tag-one">✧ New opportunities</div>
+          <div class="floating-tag tag-two">Your journey, your way.</div>
+        </div>
+      </div>
+      <div class="hero-bottom container">
+        <span>BUILT FOR AMBITIOUS MINDS</span>
+        <span>DISCOVER &nbsp; · &nbsp; LEARN &nbsp; · &nbsp; GROW</span>
+      </div>
+    </section>
+
+    <section class="explore-section container" id="results" tabindex="-1" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">OPPORTUNITIES AWAIT</p>
+          <h2 id="results-heading">Explore internships<span>.</span></h2>
+          <p class="section-description">Find an opportunity that matches your interests and skills.</p>
+        </div>
+        <div class="heading-decoration" aria-hidden="true">✳</div>
+      </div>
+
+      <form class="filters" role="search" aria-label="Filter internships" novalidate>
+        <div class="field search-field">
+          <label for="q">Search opportunities</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">⌕</span>
+            <input id="q" name="q" type="search" autocomplete="off" placeholder="Search role, skills, keywords...">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="domain">Department</label>
+          <select id="domain" name="domain">
+            <option value="all">All departments</option>
+          </select>
+        </div>
+
+        <fieldset class="field mode-field">
+          <legend>Work arrangement</legend>
+          <div class="radio-options">
+            <label class="radio-option"><input type="radio" name="mode" value="all" checked><span>All</span></label>
+            <label class="radio-option"><input type="radio" name="mode" value="Remote"><span>Remote</span></label>
+            <label class="radio-option"><input type="radio" name="mode" value="Hybrid"><span>Hybrid</span></label>
+            <label class="radio-option"><input type="radio" name="mode" value="On-site"><span>On-site</span></label>
+          </div>
+        </fieldset>
+
+        <button class="clear-button" type="reset">Reset filters <span aria-hidden="true">↺</span></button>
+      </form>
+
+      <div class="results-toolbar">
+        <div>
+          <h3>Available positions</h3>
+          <p id="count" aria-live="polite" aria-atomic="true">Loading opportunities...</p>
+        </div>
+        <span class="results-label"><span class="live-dot"></span> OPEN OPPORTUNITIES</span>
+      </div>
+
+      <div id="state" class="state" role="status" aria-live="polite" hidden></div>
+      <ul id="list" class="cards" aria-label="Internship listings" aria-busy="true"></ul>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="container bottom-cta-inner">
+        <div>
+          <p class="section-kicker">YOUR POTENTIAL HAS NO LIMITS</p>
+          <h2>Every great journey<br>starts with a <span>first step.</span></h2>
+        </div>
+        <a href="#results" class="cta-button">Explore internships <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="card-top">
+        <div class="card-icon" aria-hidden="true">✳</div>
+        <span class="mode-badge"></span>
+      </div>
+      <p class="card-domain"></p>
+      <h3 class="card-title"></h3>
+      <p class="card-location"></p>
+      <div class="card-divider"></div>
+      <p class="skills-label">SKILLS & EXPERTISE</p>
+      <ul class="skill-list" aria-label="Required skills"></ul>
+      <div class="card-divider"></div>
+      <div class="card-meta">
+        <div><span>OPEN POSITIONS</span><strong class="card-openings"></strong></div>
+        <div><span>APPLICATION DEADLINE</span><strong class="card-deadline"></strong></div>
+      </div>
+      <button type="button" class="details-btn">View details <span aria-hidden="true">↗</span></button>
+    </li>
+  </template>
+
+  <dialog id="details" class="details-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <span class="dialog-label">INTERNSHIP DETAILS</span>
+        <button type="button" class="dialog-close" aria-label="Close details">×</button>
+      </div>
+      <div class="dialog-icon" aria-hidden="true">✳</div>
+      <p class="dialog-domain"></p>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-description"></p>
+      <div class="dialog-info">
+        <div><span>WORK MODE</span><strong class="dialog-mode"></strong></div>
+        <div><span>LOCATION</span><strong class="dialog-location"></strong></div>
+        <div><span>OPEN POSITIONS</span><strong class="dialog-openings"></strong></div>
+        <div><span>APPLICATION DEADLINE</span><strong class="dialog-deadline"></strong></div>
+      </div>
+      <h3>Skills & expertise</h3>
+      <ul class="dialog-skills"></ul>
+      <button type="button" class="dialog-done">Close details</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#"><span class="brand-mark">T</span><span>tarang<span class="brand-light">.</span></span></a>
+      <p>Fictional organisation and sample data created for an EdVyro practice task.</p>
+      <span>© 2026 Tarang Learning Collective</span>
+    </div>
+  </footer>
+</body>
+</html>
